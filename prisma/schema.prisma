@@ -1,0 +1,32 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Uzytkownik {
+  id         Int          @id @default(autoincrement())
+  email      String       @unique
+  haslo      String
+  rezerwacje Rezerwacja[]
+}
+
+model Ksiazka {
+  id         Int          @id @default(autoincrement())
+  tytul      String
+  autor      String
+  dostepna   Boolean      @default(true)
+  rezerwacje Rezerwacja[]
+}
+
+model Rezerwacja {
+  id           Int        @id @default(autoincrement())
+  data         DateTime   @default(now())
+  ksiazkaId    Int
+  ksiazka      Ksiazka    @relation(fields: [ksiazkaId], references: [id])
+  uzytkownikId Int
+  uzytkownik   Uzytkownik @relation(fields: [uzytkownikId], references: [id])
+}
