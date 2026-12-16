@@ -1,5 +1,16 @@
 {
-  "node": {},
+  "node": {
+    "0098807c67533092aa061d63d90b8057647224b8ac": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": "[project]/.next-internal/server/app/_not-found/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/app/components/Navbar.js [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "filename": "app/components/Navbar.js",
+      "exportedName": "$$RSC_SERVER_ACTION_0"
+    }
+  },
   "edge": {},
   "encryptionKey": "gf29SijXqgtSPVoeRClE91GYHSx5WFJFhtbm7D7oYwM="
 }
